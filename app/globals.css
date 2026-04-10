@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c9a84c;
+  --copper: #b87333;
+  --silver: #cad2dd;
+  --green: #22c55e;
+  --bg: #050709;
+  --card: #0d1117;
+  --card-alt: #11141b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: #f4f4f5;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--card);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.5);
+}
+
+/* Metal panel card style */
+.metal-panel {
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.3),
+    inset 0 1px 0 rgba(202, 210, 221, 0.08),
+    0 4px 24px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+}
+
+.metal-panel-alt {
+  background: var(--card-alt);
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.2),
+    inset 0 1px 0 rgba(202, 210, 221, 0.06),
+    0 2px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+/* Gold button */
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #b87333 100%);
+  color: #0d1117;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d4b560 0%, #c9843d 100%);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form inputs */
+.forge-input {
+  background: rgba(13, 17, 23, 0.8);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  color: #f4f4f5;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.forge-input:focus {
+  border-color: rgba(201, 168, 76, 0.6);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.1);
+}
+
+.forge-input::placeholder {
+  color: #52525b;
+}
+
+.forge-input option {
+  background: #0d1117;
+  color: #f4f4f5;
+}
+
+/* Tier badges */
+.tier-hot {
+  background: rgba(201, 168, 76, 0.15);
+  color: #c9a84c;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.2);
+}
+
+.tier-warm {
+  background: rgba(184, 115, 51, 0.15);
+  color: #b87333;
+  border: 1px solid rgba(184, 115, 51, 0.4);
+}
+
+.tier-cold {
+  background: rgba(202, 210, 221, 0.1);
+  color: #cad2dd;
+  border: 1px solid rgba(202, 210, 221, 0.3);
+}
+
+/* Carbon fiber corner */
+.carbon-corner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  -webkit-mask: radial-gradient(ellipse 400px 400px at 0% 100%, black 0%, transparent 70%);
+  mask: radial-gradient(ellipse 400px 400px at 0% 100%, black 0%, transparent 70%);
+}
+
+/* Reasoning feed line */
+.reasoning-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+  font-size: 12px;
+  padding: 3px 0;
+}
+
+/* Progress bar */
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  color: var(--gold);
+}
